@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirogabalin Clinical &amp; Commercial Training Assessment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#082f49',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle custom styling */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-200 selection:text-sky-950">
+  <!-- Top Clinical Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white border-b border-sky-800/50 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 text-xs font-semibold tracking-wide uppercase mb-2">
+            <span>Clinical &amp; Commercial Training</span>
+            <span class="text-sky-400">•</span>
+            <span>Modules 1–4</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Mirogabalin Clinical &amp; Commercial Training Assessment
+          </h1>
+          <p class="mt-1 text-sm sm:text-base text-slate-300">
+            30-Question Participant Assessment (Modules 1–4)
+          </p>
+        </div>
+
+        <!-- Live Timer & Quick Status Pill -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5 flex items-center gap-3">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Elapsed Time</div>
+              <div id="timer-display" class="text-base font-bold font-mono text-sky-200">00:00</div>
+            </div>
+            <button
+              id="toggle-timer-btn"
+              type="button"
+              onclick="toggleTimerPause()"
+              class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-medium transition cursor-pointer"
+              title="Pause or resume timer"
+            >
+              Pause
+            </button>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Progress</div>
+            <div id="header-progress-text" class="text-base font-bold text-white">0 / 30 Answered</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Participant Metadata & Assessment Configuration Card -->
+    <section id="participant-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Participant Details &amp; Assessment Settings</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Enter participant credentials and configure grading preferences before or during the test.</p>
+        </div>
+        <div id="submission-status-badge" class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+          In Progress
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <div>
+          <label for="participant-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Participant Name
+          </label>
+          <input
+            id="participant-name"
+            type="text"
+            placeholder="e.g., Dr. Jordan Taylor"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+          />
+        </div>
+
+        <div>
+          <label for="participant-role" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Role / Territory
+          </label>
+          <input
+            id="participant-role"
+            type="text"
+            placeholder="e.g., Medical Science Liaison / APAC East"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+          />
+        </div>
+
+        <div>
+          <label for="assessment-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Date
+          </label>
+          <input
+            id="assessment-date"
+            type="date"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+          />
+        </div>
+      </div>
+
+      <!-- Pass Threshold & Feedback Mode Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+        <!-- Configurable Pass Threshold -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="pass-threshold-select" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Pass Threshold
+            </label>
+            <span id="pass-threshold-summary" class="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">
+              80% (24 / 30 to Pass)
+            </span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <select
+              id="pass-threshold-select"
+              onchange="handleThresholdChange()"
+              class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            >
+              <option value="70">70% (21 / 30)</option>
+              <option value="75">75% (23 / 30)</option>
+              <option value="80" selected>80% (24 / 30 — Default)</option>
+              <option value="85">85% (26 / 30)</option>
+              <option value="90">90% (27 / 30)</option>
+            </select>
+            <p class="text-xs text-slate-500">
+              Determines Pass/Fail outcome upon full test submission.
+            </p>
+          </div>
+        </div>
+
+        <!-- Test Mode Toggle -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Test Mode
+            </div>
+            <span id="mode-lock-pill" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              Answers Lock on Selection
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              id="mode-submit-all-btn"
+              type="button"
+              onclick="setTestMode('submit_all')"
+              class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-sky-600 text-white border-sky-600 shadow-sm"
+            >
+              <span>Submit All at Once</span>
+            </button>
+            <button
+              id="mode-immediate-btn"
+              type="button"
+              onclick="setTestMode('immediate')"
+              class="flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+            >
+              <span>Immediate Feedback per Question</span>
+            </button>
+          </div>
+          <p id="mode-helper-text" class="text-xs text-slate-500 mt-2">
+            Answers are recorded quietly until you submit for full grading, pass/fail, and side-by-side rationale review.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inline Notification Banner (replaces browser alert/confirm) -->
+    <div id="inline-notice" class="hidden rounded-2xl border p-4 text-sm font-medium no-print" role="alert"></div>
+
+    <!-- Immediate Score & Pass/Fail Results View (Hidden until submitted) -->
+    <section id="results-section" class="hidden space-y-6">
+      <!-- Pass/Fail Hero Banner -->
+      <div id="pass-fail-banner" class="rounded-2xl border p-6 sm:p-8 shadow-sm transition-all">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="verdict-pill" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                PASS
+              </span>
+              <span id="threshold-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/80 text-slate-700 border border-slate-200">
+                Required: ≥ 80% (24/30)
+              </span>
+              <span id="completion-time-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/80 text-slate-700 border border-slate-200">
+                Time: 00:00
+              </span>
+            </div>
+            <h2 id="verdict-headline" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              Assessment Complete
+            </h2>
+            <p id="verdict-subtext" class="text-sm sm:text-base text-slate-700 max-w-2xl">
+              Your responses have been evaluated against the facilitator answer bank and clinical rationales.
+            </p>
+          </div>
+
+          <!-- Score Readout Box -->
+          <div class="bg-white/95 rounded-2xl border border-slate-200/90 px-6 py-4 text-center lg:text-right shrink-0 shadow-xs">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Final Score</div>
+            <div id="final-score-fraction" class="text-3xl sm:text-4xl font-black text-slate-900 mt-0.5">0 / 30</div>
+            <div id="final-score-percent" class="text-lg font-bold text-sky-700">0.0%</div>
+            <div id="answered-vs-unanswered-summary" class="text-xs text-slate-500 mt-1">0 Answered • 30 Unanswered</div>
+          </div>
+        </div>
+
+        <!-- Participant Metadata Summary Strip (Visible on screen & print) -->
+        <div class="mt-6 pt-5 border-t border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div>
+            <span class="font-semibold text-slate-600">Participant:</span>
+            <span id="summary-participant-name" class="font-bold text-slate-900 ml-1">Not Specified</span>
+          </div>
+          <div>
+            <span class="font-semibold text-slate-600">Role / Territory:</span>
+            <span id="summary-participant-role" class="font-bold text-slate-900 ml-1">Not Specified</span>
+          </div>
+          <div>
+            <span class="font-semibold text-slate-600">Date:</span>
+            <span id="summary-assessment-date" class="font-bold text-slate-900 ml-1">—</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Retake Assessment & Print / Export Summary -->
+        <div class="mt-6 flex flex-wrap items-center gap-3 no-print">
+          <button
+            type="button"
+            onclick="retakeAssessment()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer"
+          >
+            <span>Retake Assessment</span>
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 shadow-sm transition cursor-pointer"
+          >
+            <span>Print / Export Summary</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Module-by-Module Score Breakdown -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 print-break-inside-avoid">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Module-by-Module Performance Breakdown</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Accuracy across all four clinical and commercial training modules.</p>
+          </div>
+        </div>
+        <div id="module-breakdown-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Review Filter Bar (All Questions / Incorrect Only / Correct Only) -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Answer Comparison &amp; Clinical Rationale Review</h3>
+            <p class="text-xs text-slate-500">Compare your submitted answer side-by-side against the answer bank key and rationale.</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start sm:self-auto">
+            <button
+              id="review-filter-all"
+              type="button"
+              onclick="setReviewFilter('all')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer"
+            >
+              All Questions (30)
+            </button>
+            <button
+              id="review-filter-incorrect"
+              type="button"
+              onclick="setReviewFilter('incorrect')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            >
+              Incorrect Only
+            </button>
+            <button
+              id="review-filter-correct"
+              type="button"
+              onclick="setReviewFilter('correct')"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            >
+              Correct Only
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Module Navigation, Progress & Jump-to-Unanswered Bar (Active during test) -->
+    <section id="navigation-bar" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 sticky top-2 z-20 no-print">
+      <div class="flex flex-col gap-4">
+        <!-- Module Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter questions by module">
+          <button
+            type="button"
+            data-module="all"
+            onclick="selectModuleFilter('all')"
+            class="module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition cursor-pointer"
+          >
+            All Modules (1–4) <span class="ml-1 opacity-85">30</span>
+          </button>
+          <button
+            type="button"
+            data-module="1"
+            onclick="selectModuleFilter(1)"
+            class="module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Module 1: Disease State, Competitors &amp; Guidelines <span class="ml-1 text-slate-500">Q1–Q9</span>
+          </button>
+          <button
+            type="button"
+            data-module="2"
+            onclick="selectModuleFilter(2)"
+            class="module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Module 2: Pivotal Phase 3 Trials <span class="ml-1 text-slate-500">Q10–Q19</span>
+          </button>
+          <button
+            type="button"
+            data-module="3"
+            onclick="selectModuleFilter(3)"
+            class="module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Module 3: Real-World &amp; Spine Add-On <span class="ml-1 text-slate-500">Q20–Q27</span>
+          </button>
+          <button
+            type="button"
+            data-module="4"
+            onclick="selectModuleFilter(4)"
+            class="module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Module 4: Commercial Positioning <span class="ml-1 text-slate-500">Q28–Q30</span>
+          </button>
+        </div>
+
+        <!-- Progress Bar + Jump to Unanswered + Submit CTA -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex-1 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span id="progress-label" class="text-slate-700">0 of 30 answered (0%)</span>
+              <span id="unanswered-count-label" class="text-amber-700">30 unanswered remaining</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+              <div id="progress-bar-fill" class="h-full bg-sky-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              id="jump-unanswered-btn"
+              type="button"
+              onclick="jumpToNextUnanswered()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition cursor-pointer"
+            >
+              <span>Jump to Next Unanswered</span>
+            </button>
+
+            <button
+              id="submit-assessment-btn"
+              type="button"
+              onclick="handleSubmitClick()"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+            >
+              <span>Submit Assessment</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <section id="questions-container" class="space-y-5" aria-label="Assessment Questions">
+      <!-- Dynamically rendered by JavaScript -->
+    </section>
+
+    <!-- Bottom Submission Footer -->
+    <section id="bottom-submit-bar" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">Ready to grade your assessment?</h3>
+        <p id="bottom-submit-summary" class="text-xs sm:text-sm text-slate-500">
+          You have answered 0 of 30 questions. Default passing score is 80% (24/30).
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="jumpToNextUnanswered()"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+        >
+          Find Unanswered
+        </button>
+        <button
+          type="button"
+          onclick="handleSubmitClick()"
+          class="px-6 py-2.5 rounded-xl text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition cursor-pointer"
+        >
+          Submit &amp; View Score
+        </button>
+      </div>
+    </section>
+
+    <!-- Disclaimer Footer -->
+    <footer class="text-center text-xs text-slate-500 pt-2 pb-8 space-y-1">
+      <p>Mirogabalin Clinical &amp; Commercial Training Assessment (30-Question Version, Modules 1–4)</p>
+      <p>This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</p>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * Module metadata matching the assessment structure.
+     */
+    const MODULES = {
+      1: {
+        id: 1,
+        title: "Module 1: Disease State, Competitors & Guidelines",
+        shortTitle: "Module 1",
+        range: "Q1–Q9"
+      },
+      2: {
+        id: 2,
+        title: "Module 2: Pivotal Phase 3 Trials — Core Indications",
+        shortTitle: "Module 2",
+        range: "Q10–Q19"
+      },
+      3: {
+        id: 3,
+        title: "Module 3: Real-World Clinical Practice & Spine Add-On Trials",
+        shortTitle: "Module 3",
+        range: "Q20–Q27"
+      },
+      4: {
+        id: 4,
+        title: "Module 4: Commercial Positioning & Competitive Differentiation",
+        shortTitle: "Module 4",
+        range: "Q28–Q30"
+      }
+    };
+
+    /**
+     * Exact 30 questions, A/B/C/D options, answer key letters, focus tags,
+     * and clinical/commercial rationales from the provided assessment documents.
+     */
+    const QUESTIONS = [
+      {
+        number: 1,
+        module: 1,
+        focus: "Disease State: Definition",
+        question: "According to the International Association for the Study of Pain (IASP), what is the core definition of neuropathic pain?",
+        options: {
+          A: "Any chronic pain lasting longer than 3 months that fails to respond to standard NSAID therapy",
+          B: "Pain caused by a lesion or disease of the somatosensory nervous system",
+          C: "Pain resulting from prolonged peripheral tissue inflammation and muscle spasm",
+          D: "Pain caused strictly by eating spicy food too quickly"
+        },
+        answer: "B",
+        rationale: "IASP defines neuropathic pain as pain caused by a lesion or disease of the somatosensory nervous system—not merely chronicity or NSAID failure."
+      },
+      {
+        number: 2,
+        module: 1,
+        focus: "Disease State: Classification",
+        question: "Neuropathic pain is broadly divided into which two main anatomical categories?",
+        options: {
+          A: "Nociceptive neuropathic pain and psychosomatic neuropathic pain",
+          B: "Autonomic neuropathic pain and musculoskeletal neuropathic pain",
+          C: "Peripheral neuropathic pain and central neuropathic pain",
+          D: "Morning pain and midnight pain"
+        },
+        answer: "C",
+        rationale: "Divided anatomically into peripheral (nerves, plexus, dorsal root ganglia) and central (spinal cord, brainstem, brain) neuropathic pain."
+      },
+      {
+        number: 3,
+        module: 1,
+        focus: "Disease State: Symptoms",
+        question: "When patients describe how neuropathic pain feels, which sensory descriptors are most characteristic?",
+        options: {
+          A: "\"Burning,\" \"shooting,\" \"electric shock-like,\" or \"pins and needles\"",
+          B: "\"A deep, dull ache that improves immediately after stretching the muscle\"",
+          C: "\"A localized throbbing tenderness only when pressing directly on a swollen joint\"",
+          D: "\"A mild tickle behind my left ear\""
+        },
+        answer: "A",
+        rationale: "Positive neuropathic descriptors include burning, shooting, electric shock-like pain, and paresthesias (pins and needles)."
+      },
+      {
+        number: 4,
+        module: 1,
+        focus: "Disease State: Sensory Signs",
+        question: "What is \"allodynia,\" a hallmark symptom experienced by many neuropathic pain patients?",
+        options: {
+          A: "An exaggerated, abnormally intense pain response to a stimulus that is already painful (such as a pinprick)",
+          B: "Pain triggered by a stimulus that normally does not provoke pain—such as bedsheets touching the skin or a light breeze",
+          C: "Complete numbness and inability to detect hot or cold temperatures in the extremities",
+          D: "The sudden ability to hear radio stations through dental fillings"
+        },
+        answer: "B",
+        rationale: "Allodynia is pain from a normally non-painful stimulus (e.g., light touch); hyperalgesia (Option A) is exaggerated pain from a painful stimulus."
+      },
+      {
+        number: 5,
+        module: 1,
+        focus: "Disease State: Mixed Pain",
+        question: "What is \"mixed pain\" in clinical practice?",
+        options: {
+          A: "Pain caused by taking two different classes of analgesics at the same time",
+          B: "Pain that alternates between acute flares and complete remission every 24 hours",
+          C: "Pain caused by accidentally mixing two flavors of ice cream",
+          D: "Pain resulting from a complex overlap of different known pain mechanisms—such as nociceptive (inflammatory/mechanical) and neuropathic components—acting simultaneously in the same patient"
+        },
+        answer: "D",
+        rationale: "Mixed pain reflects simultaneous overlap of nociceptive (inflammatory/mechanical) and neuropathic mechanisms in the same patient."
+      },
+      {
+        number: 6,
+        module: 1,
+        focus: "Disease State: Mixed Examples",
+        question: "Which of the following spine conditions is a classic example of mixed pain involving both nociceptive/mechanical pain and a neuropathic component?",
+        options: {
+          A: "Chronic low back pain with lumbar radiculopathy (e.g., from lumbar disc herniation or lumbar spinal stenosis)",
+          B: "Acute uncomplicated ankle sprain with localized ligament swelling",
+          C: "Simple myofascial neck strain without nerve root impingement or radiating limb symptoms",
+          D: "Sunburn on the shoulders"
+        },
+        answer: "A",
+        rationale: "Radicular low back pain (LDH, LSS) is a classic mixed pain syndrome combining mechanical/inflammatory pain with nerve root compression."
+      },
+      {
+        number: 7,
+        module: 1,
+        focus: "Pharmacology: Drug Class",
+        question: "Which class of medications includes pregabalin, gabapentin, and mirogabalin?",
+        options: {
+          A: "Selective voltage-gated sodium channel (Nav1.7) blockers",
+          B: "Voltage-gated calcium channel α2δ (alpha-2-delta) ligands (gabapentinoids)",
+          C: "Serotonin-norepinephrine reuptake inhibitors (SNRIs)",
+          D: "Proton pump inhibitors (PPIs)"
+        },
+        answer: "B",
+        rationale: "Gabapentin, pregabalin, and mirogabalin are voltage-gated calcium channel α2δ ligands."
+      },
+      {
+        number: 8,
+        module: 1,
+        focus: "Guidelines: First-Line",
+        question: "Besides gabapentinoids, which two oral medication classes are also widely recommended as first-line pharmacotherapy for neuropathic pain in major international guidelines (such as NeuPSIG)?",
+        options: {
+          A: "Selective serotonin reuptake inhibitors (SSRIs, like sertraline) and benzodiazepines (like diazepam)",
+          B: "COX-2 selective NSAIDs (like celecoxib) and skeletal muscle relaxants (like eperisone)",
+          C: "Serotonin-norepinephrine reuptake inhibitors (SNRIs, like duloxetine) and tricyclic antidepressants (TCAs, like amitriptyline)",
+          D: "Herbal green tea extracts and vitamin C gummies"
+        },
+        answer: "C",
+        rationale: "SNRIs (duloxetine, venlafaxine) and TCAs (amitriptyline) sit alongside gabapentinoids as first-line guideline therapies (SSRIs are not first-line)."
+      },
+      {
+        number: 9,
+        module: 1,
+        focus: "Pharmacology: NSAID Limits",
+        question: "Why are traditional NSAIDs (like ibuprofen or celecoxib) generally ineffective as monotherapy for pure neuropathic pain?",
+        options: {
+          A: "Because NSAIDs cannot cross the blood-brain barrier to block central mu-opioid receptors",
+          B: "Because NSAIDs are rapidly inactivated by damaged peripheral Schwann cells",
+          C: "Because NSAIDs turn nerve signals into musical notes",
+          D: "Because pure neuropathic pain is driven by nerve injury and abnormal neuronal excitability rather than peripheral prostaglandin-mediated inflammation"
+        },
+        answer: "D",
+        rationale: "NSAIDs target COX-mediated prostaglandin inflammation, not ectopic neuronal firing or central sensitization in pure neuropathic pain."
+      },
+      {
+        number: 10,
+        module: 2,
+        focus: "Trial: REDUCER Population",
+        question: "Which patient population was evaluated in the Phase 3 REDUCER study and its 52-week open-label extension?",
+        options: {
+          A: "Patients with diabetic peripheral neuropathic pain (DPNP)",
+          B: "Patients with postherpetic neuralgia (PHN)",
+          C: "Patients with central post-stroke pain (CPSP)",
+          D: "Patients with chemotherapy-induced peripheral neuropathy (CIPN)"
+        },
+        answer: "A",
+        rationale: "The REDUCER Phase 3 program evaluated mirogabalin in Asian adults with diabetic peripheral neuropathic pain (DPNP)."
+      },
+      {
+        number: 11,
+        module: 2,
+        focus: "Trial: REDUCER Dosing",
+        question: "What were the three active daily dosing regimens of mirogabalin compared against placebo in the 14-week double-blind REDUCER trial?",
+        options: {
+          A: "5 mg/day, 10 mg/day, and 15 mg/day",
+          B: "15 mg/day (15 mg QD), 20 mg/day (10 mg BID), and 30 mg/day (15 mg BID)",
+          C: "30 mg/day, 45 mg/day, and 60 mg/day",
+          D: "100 mg/day, 200 mg/day, and 300 mg/day (administered via intravenous smoothie)"
+        },
+        answer: "B",
+        rationale: "Randomized 834 DPNP patients (2:1:1:1) to placebo or mirogabalin 15 mg QD (15 mg/day), 10 mg BID (20 mg/day), or 15 mg BID (30 mg/day)."
+      },
+      {
+        number: 12,
+        module: 2,
+        focus: "Trial: REDUCER Takeaway",
+        question: "What is the key dose-response takeaway from the 14-week double-blind REDUCER study for clinicians treating diabetic peripheral neuropathic pain (DPNP)?",
+        options: {
+          A: "All three doses (15, 20, and 30 mg/day) showed identical efficacy, so patients should never be titrated above 15 mg/day",
+          B: "The 15 mg/day dose was significantly more effective than the 30 mg/day dose",
+          C: "None of the mirogabalin doses separated from placebo on sleep interference scores",
+          D: "Mirogabalin reduced weekly Average Daily Pain Score (ADPS) in a dose-dependent manner, with only the 30 mg/day (15 mg BID) dose achieving statistically significant superiority over placebo at Week 14 (and significantly higher ≥50% responder rates and sleep improvements)"
+        },
+        answer: "D",
+        rationale: "REDUCER showed dose-dependent pain relief where 30 mg/day (15 mg BID) achieved statistically significant superiority over placebo on Week 14 ADPS, ≥50% responder rate, and sleep interference."
+      },
+      {
+        number: 13,
+        module: 2,
+        focus: "Trial: REDUCER Subgroup",
+        question: "According to the post-hoc subgroup analysis of the REDUCER trial, how did mirogabalin perform in DPNP patients who presented solely with \"tingling\" or \"pins and needles\" sensations rather than frank pain?",
+        options: {
+          A: "Mirogabalin 30 mg/day significantly reduced ADPS for tingling/pins-and-needles sensations compared with placebo, demonstrating efficacy for non-painful dysesthesias in DPNP",
+          B: "Mirogabalin worsened paresthesia symptoms compared to placebo",
+          C: "Only the 15 mg/day dose improved tingling sensations",
+          D: "Mirogabalin converted pins-and-needles sensations into gentle jazz music"
+        },
+        answer: "A",
+        rationale: "A post-hoc subgroup analysis of REDUCER (n = 168) showed 30 mg/day significantly reduced ADPS in DPNP patients presenting solely with tingling / pins-and-needles sensations."
+      },
+      {
+        number: 14,
+        module: 2,
+        focus: "Trial: NEUCOURSE Population",
+        question: "Which neuropathic pain condition was studied in the 14-week Phase 3 NEUCOURSE trial and its 52-week open-label extension?",
+        options: {
+          A: "Diabetic peripheral neuropathic pain (DPNP)",
+          B: "Central neuropathic pain after spinal cord injury (CNePSCI)",
+          C: "Postherpetic neuralgia (PHN)",
+          D: "Lumbar spinal stenosis (LSS)"
+        },
+        answer: "C",
+        rationale: "The NEUCOURSE Phase 3 program evaluated 765 Asian adults with postherpetic neuralgia (PHN)."
+      },
+      {
+        number: 15,
+        module: 2,
+        focus: "Trial: NEUCOURSE Takeaway",
+        question: "How did the efficacy results across doses in the 14-week NEUCOURSE study (PHN) differ from the REDUCER study (DPNP)?",
+        options: {
+          A: "In NEUCOURSE, none of the doses met the primary endpoint at Week 14",
+          B: "In NEUCOURSE, all three mirogabalin regimens—15 mg/day (−0.41, p = 0.0170), 20 mg/day (−0.47, p = 0.0058), and 30 mg/day (−0.77, p < 0.0001)—demonstrated statistically significant ADPS reductions vs. placebo at Week 14",
+          C: "In NEUCOURSE, only the 15 mg/day dose beat placebo, whereas 30 mg/day failed",
+          D: "In NEUCOURSE, patients only improved if they took their tablets while standing on one foot"
+        },
+        answer: "B",
+        rationale: "Unlike REDUCER, NEUCOURSE showed statistically significant Week 14 ADPS reductions across all three doses (15, 20, and 30 mg/day) vs. placebo."
+      },
+      {
+        number: 16,
+        module: 2,
+        focus: "Trials: 52-Wk Extensions",
+        question: "When comparing the long-term findings across both the NEUCOURSE PHN 52-week extension and REDUCER DPNP 52-week extension studies, what is the key takeaway for patient counseling?",
+        options: {
+          A: "Long-term use causes cumulative renal toxicity requiring monthly dialysis screening",
+          B: "Adverse events increase dramatically in severity after Week 26 in both PHN and DPNP",
+          C: "Long-term flexible dosing (10 or 15 mg BID) maintains durable pain reductions and is well tolerated over 52 weeks in both PHN and DPNP, with mild-to-moderate somnolence, dizziness, peripheral edema, and weight increase being the main drug-related TEAEs to monitor",
+          D: "Weight loss and severe insomnia are the primary reasons patients discontinue long-term therapy"
+        },
+        answer: "C",
+        rationale: "Both 52-week extensions (REDUCER & NEUCOURSE) confirmed durable pain relief and manageable long-term safety with flexible 10 or 15 mg BID dosing, with mild-to-moderate somnolence, dizziness, peripheral edema, and weight increase as main class AEs."
+      },
+      {
+        number: 17,
+        module: 2,
+        focus: "Trial: AMELA Population",
+        question: "Which specific central neuropathic pain (CNeP) condition was evaluated in the double-blind, placebo-controlled AMELA Phase 3 study?",
+        options: {
+          A: "Central neuropathic pain after traumatic spinal cord injury (CNePSCI)",
+          B: "Central post-stroke pain (CPSP)",
+          C: "Central neuropathic pain associated with Parkinson's disease (CNePPD)",
+          D: "Multiple sclerosis–related trigeminal neuralgia"
+        },
+        answer: "A",
+        rationale: "The AMELA Phase 3 trial randomized 300 Asian adults with central neuropathic pain after traumatic spinal cord injury (CNePSCI)."
+      },
+      {
+        number: 18,
+        module: 2,
+        focus: "Trial: AMELA Takeaway",
+        question: "In the AMELA Phase 3 study, how rapidly did mirogabalin separate from placebo in reducing Average Daily Pain Score (ADPS), and what were the key responder rate findings at Week 14?",
+        options: {
+          A: "Separation began at Week 12, with no difference in ≥50% pain responder rates",
+          B: "Pain scores improved only in patients with incomplete spinal cord injuries (ASIA D)",
+          C: "Mirogabalin separated from placebo only in sleep interference scores, not daily pain intensity",
+          D: "Significant pain reduction vs. placebo began as early as Week 1 and was sustained through Week 14 (LS mean difference −0.71, p = 0.0001), nearly doubling the odds of achieving ≥30% (OR 1.91) and ≥50% (OR 2.52) pain relief"
+        },
+        answer: "D",
+        rationale: "LS mean ADPS decreased from Week 1 onward (−0.71 vs. placebo at Week 14, p = 0.0001), nearly doubling odds of ≥30% (OR 1.91) and ≥50% (OR 2.52) pain relief."
+      },
+      {
+        number: 19,
+        module: 2,
+        focus: "Trial: AMELA 52-Wk Ext.",
+        question: "In the 52-week open-label extension of the AMELA central neuropathic pain (CNeP) study, which two new CNeP etiologies were added (that were not included in the 14-week double-blind trial), and what percentage of patients remained on treatment to complete all 52 weeks?",
+        options: {
+          A: "Diabetic peripheral neuropathic pain (DPNP) and postherpetic neuralgia (PHN) were added, with 81.0% of enrolled patients completing the full 52-week study",
+          B: "Multiple sclerosis–related pain and trigeminal neuralgia were added, with only 42.5% of enrolled patients remaining on treatment through Week 52",
+          C: "Migraine headaches and phantom limb pain were added, with 100% of patients staying on treatment after switching to an intravenous espresso drip",
+          D: "Central post-stroke pain (CPSP) and central neuropathic pain in Parkinson's disease (CNePPD) were added, with 81.0% of enrolled patients completing the full 52-week study"
+        },
+        answer: "D",
+        rationale: "While the 14-week double-blind AMELA trial enrolled only CNePSCI, the 52-week extension newly added central post-stroke pain (CPSP) and CNeP in Parkinson's disease (CNePPD)—achieving an 81.0% completion rate (and 97.9% compliance), supporting broad peripheral and central neuropathic pain approval."
+      },
+      {
+        number: 20,
+        module: 3,
+        focus: "Trial: MIROP Objective",
+        question: "What was the primary objective of the MIROP study?",
+        options: {
+          A: "To compare mirogabalin against a placebo in diabetic peripheral neuropathic pain",
+          B: "To test topical mirogabalin gel for post-herpetic neuralgia",
+          C: "To evaluate the safety and efficacy of switching patients from pregabalin to mirogabalin",
+          D: "To assess mirogabalin monotherapy in patients with fibromyalgia"
+        },
+        answer: "C",
+        rationale: "MIROP was a multi-center, prospective, single-arm, open-label study evaluating the switch from pregabalin to mirogabalin in peripheral neuropathic pain."
+      },
+      {
+        number: 21,
+        module: 3,
+        focus: "Trial: MIROP Protocol",
+        question: "How was the transition from pregabalin to mirogabalin managed in the MIROP study?",
+        options: {
+          A: "Patients were switched directly without a washout period, utilizing an optional 1-week pregabalin tapering period followed by step-wise titration of mirogabalin",
+          B: "Patients underwent a mandatory 2-week drug-free washout period before starting mirogabalin",
+          C: "Patients were immediately started on the maximum 30 mg/day dose of mirogabalin on Day 1",
+          D: "Patients took full doses of both pregabalin and mirogabalin simultaneously for 4 weeks"
+        },
+        answer: "A",
+        rationale: "Switching occurred without a washout period, using an optional 1-week pregabalin taper and step-wise mirogabalin titration based on renal function."
+      },
+      {
+        number: 22,
+        module: 3,
+        focus: "Trial: MIROP Takeaway",
+        question: "What does the MIROP study suggest about why patients experienced significant pain reduction (mean VAS decrease of 15.7 mm) after switching from pregabalin to mirogabalin?",
+        options: {
+          A: "Mirogabalin completely eliminates all α2δ ligand side effects",
+          B: "Many patients were previously on sub-therapeutic doses of pregabalin; switching in the MIROP protocol with renal-adjusted step-wise titration allowed >70% of patients to reach an effective dose of mirogabalin",
+          C: "Pregabalin is chemically inactive in patients with lumbar spinal stenosis",
+          D: "Switching medications tricks the brain's pain receptors into taking a permanent vacation"
+        },
+        answer: "B",
+        rationale: "Over 70% of patients successfully titrated to an effective dose of mirogabalin, overcoming previous under-dosing on pregabalin and yielding a Δ15.7 mm VAS reduction (p < 0.0001)."
+      },
+      {
+        number: 23,
+        module: 3,
+        focus: "Trial: Miro-Hers Population",
+        question: "Which patient population was studied in the Miro-Hers trial?",
+        options: {
+          A: "Patients with central neuropathic pain following a spinal cord injury",
+          B: "Patients with chemotherapy-induced peripheral neuropathy",
+          C: "Patients with trigeminal neuralgia",
+          D: "Patients with neuropathic pain caused by lumbar disc herniation (LDH)"
+        },
+        answer: "D",
+        rationale: "Evaluated patients with MRI-confirmed lumbar disc herniation (LDH) experiencing inadequately controlled lower limb neuropathic pain."
+      },
+      {
+        number: 24,
+        module: 3,
+        focus: "Trial: Miro-Hers Takeaway",
+        question: "In the Miro-Hers study, what was the key efficacy takeaway when comparing the mirogabalin + NSAID add-on group to the NSAID-alone group at Week 8?",
+        options: {
+          A: "Pain scores improved equally in both groups, with no statistically significant difference",
+          B: "The add-on group achieved significantly greater reductions in lower limb pain (NRS), alongside significant improvements in quality of life (EQ-5D-5L) and sleep disturbance",
+          C: "Only low back pain improved, while lower limb radicular pain remained unchanged",
+          D: "The add-on group showed superior pain relief only in patients who had pain lasting longer than 1 year"
+        },
+        answer: "B",
+        rationale: "Add-on mirogabalin + NSAIDs beat NSAID monotherapy at Week 8 in the primary endpoint (NRS intergroup difference −1.6, p < 0.001) as well as secondary QoL (EQ-5D-5L) and sleep endpoints."
+      },
+      {
+        number: 25,
+        module: 3,
+        focus: "Trial: MiroTAS Population",
+        question: "Which specific patient population was evaluated in the MiroTAS study?",
+        options: {
+          A: "Patients with peripheral neuropathic pain caused by lumbar spinal stenosis (LSS) who were already taking NSAIDs",
+          B: "Patients with diabetic peripheral neuropathic pain switching from gabapentin",
+          C: "Patients with postherpetic neuralgia undergoing topical therapy",
+          D: "Patients with acute post-operative pain following knee replacement"
+        },
+        answer: "A",
+        rationale: "MiroTAS was a 12-week, multicenter, randomized, open-label study evaluating add-on mirogabalin to NSAIDs in patients with lumbar spinal stenosis (LSS)."
+      },
+      {
+        number: 26,
+        module: 3,
+        focus: "Trial: MiroTAS Takeaway",
+        question: "According to the MiroTAS study and its post-hoc analyses, what is a key clinical takeaway regarding the timing and management of mirogabalin-related adverse drug reactions (mrADRs) in lumbar spinal stenosis (LSS) patients?",
+        options: {
+          A: "mrADRs typically appear only after Week 10 and require immediate, permanent discontinuation of mirogabalin",
+          B: "Older age and lower body weight strictly contraindicate mirogabalin add-on therapy in LSS due to severe edema",
+          C: "mrADRs such as somnolence and dizziness most frequently occur after the first administration and during uptitration, and 70–80% of mild-to-moderate events resolve or improve without reducing overall quality of life (EQ-5D-5L) or patient satisfaction",
+          D: "Side effects only occur when patients forget to wear supportive orthopedic socks"
+        },
+        answer: "C",
+        rationale: "Post-hoc analyses showed mrADRs (somnolence, dizziness, edema) clustered around initial dosing and uptitration, and resolved/improved in 70–80% of mild-to-moderate cases without hurting QOL or treatment satisfaction."
+      },
+      {
+        number: 27,
+        module: 3,
+        focus: "Trial: Miro-Cens Takeaway",
+        question: "In the Miro-Cens study, what was the key efficacy finding when mirogabalin was added to NSAIDs compared with NSAID monotherapy at Week 12 in cervical spondylotic radiculopathy (CSR) patients?",
+        options: {
+          A: "There was no significant difference in upper limb pain reduction between combination therapy and NSAID monotherapy",
+          B: "Mirogabalin monotherapy proved superior to NSAIDs only in patients with mild baseline pain (VAS < 20 mm)",
+          C: "Combination therapy reduced neck stiffness but failed to improve radiating upper limb pain",
+          D: "Mirogabalin + NSAID combination therapy achieved a significantly greater reduction in weekly average upper limb pain NRS scores (−2.63 vs. −1.07; p < 0.001) and roughly doubled the ≥30% and ≥50% pain responder rates"
+        },
+        answer: "D",
+        rationale: "Demonstrated superior upper limb pain relief with mirogabalin + NSAIDs over NSAIDs alone at Week 12 in cervical spondylotic radiculopathy (CSR) (NRS difference −1.55, p < 0.001), roughly doubling ≥30% and ≥50% responder rates."
+      },
+      {
+        number: 28,
+        module: 4,
+        focus: "Commercial: MOA Edge",
+        question: "When a physician asks, \"Why should I try mirogabalin when I already have cheap generic pregabalin on my formulary?\" what is the most compelling pharmacological differentiator to highlight?",
+        options: {
+          A: "Mirogabalin exhibits slower dissociation from the pain-mediating α2δ-1 subunit (t½ ≈ 11.1 hours) than from the CNS side-effect-linked α2δ-2 subunit (t½ ≈ 2.4 hours), whereas pregabalin dissociates equally fast from both subunits (t½ ≈ 1.4 hours)",
+          B: "Mirogabalin completely avoids binding to the α2δ-2 subunit at all clinical doses while also acting as a weak serotonin-norepinephrine reuptake inhibitor",
+          C: "Mirogabalin is metabolized exclusively by the liver, making it the only α2δ ligand that requires zero dose adjustment in severe renal impairment",
+          D: "Mirogabalin comes in neon glow-in-the-dark capsules so patients can find their pill bottle during power outages"
+        },
+        answer: "A",
+        rationale: "Selective Dissociation Kinetics: Mirogabalin stays bound ~4.6× longer to pain-mediating α2δ-1 (t½ ≈ 11.1 h) than CNS AE-linked α2δ-2 (t½ ≈ 2.4 h), whereas pregabalin dissociates equally fast from both (t½ ≈ 1.4 h)."
+      },
+      {
+        number: 29,
+        module: 4,
+        focus: "Commercial: Overcoming Inertia",
+        question: "In real-world clinical practice, many patients on Lyrica® or generic pregabalin remain stuck on sub-therapeutic doses because side effects (like dizziness or somnolence) stop doctors from titrating higher. How should a representative use the MIROP study to position mirogabalin in this exact scenario?",
+        options: {
+          A: "Explain that in the MIROP study, patients took full doses of both pregabalin and mirogabalin simultaneously for 4 weeks, which eliminated dizziness through receptor synergy",
+          B: "Explain that in the MIROP study, patients inadequately controlled on pregabalin were switched directly—without a washout period—and >70% successfully reached an effective maintenance dose of mirogabalin with significant additional pain reduction (Δ15.7 mm VAS)",
+          C: "Advise physicians to switch patients directly to mirogabalin 30 mg/day on Day 1 without titration, as MIROP proved starting at maximum dose causes fewer side effects",
+          D: "Tell the doctor to prescribe double-strength generic pregabalin and hope the patient builds up superhero immunity to dizziness"
+        },
+        answer: "B",
+        rationale: "MIROP as a Clinical Bridge: Gives doctors a practical, washout-free pathway to transition patients stuck on sub-therapeutic pregabalin doses onto an effective maintenance dose of mirogabalin."
+      },
+      {
+        number: 30,
+        module: 4,
+        focus: "Commercial: Value Proposition",
+        question: "Given that Lyrica® (pregabalin) and its generics already hold broad neuropathic pain indications (including central neuropathic pain in many markets), which positioning statement best differentiates mirogabalin for prescribers?",
+        options: {
+          A: "Unlike pregabalin, mirogabalin is approved strictly as first-line monotherapy for acute post-surgical nociceptive pain, completely replacing NSAIDs in orthopedic wards",
+          B: "Mirogabalin delivers identical receptor binding kinetics and clinical trial populations to pregabalin, differentiating itself solely through once-weekly extended-release dosing",
+          C: "Built on a dedicated \"Asia for Asian\" clinical program, mirogabalin pairs selective α2δ-1 binding kinetics with a favorable tolerability profile that helps overcome legacy pregabalin under-dosing—enabling more patients to reach effective target doses and achieve meaningful functional and quality-of-life recovery",
+          D: "Mirogabalin is identical to generic pregabalin in every possible way, except the box is a prettier shade of blue"
+        },
+        answer: "C",
+        rationale: "Accurate & Differentiated Positioning: Differentiates mirogabalin on (1) its favorable tolerability profile (selective α2δ-1 vs. α2δ-2 kinetics) tackling legacy pregabalin under-dosing; (2) meaningful sleep, daily function, and QoL recovery; and (3) robust evidence generated through an \"Asia for Asian\" clinical trial program."
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      answers: {}, // { [questionNumber]: 'A' | 'B' | 'C' | 'D' }
+      selectedModule: "all", // 'all' | 1 | 2 | 3 | 4
+      testMode: "submit_all", // 'submit_all' | 'immediate'
+      passThreshold: 80, // percentage (default 80% => 24/30)
+      isSubmitted: false,
+      reviewFilter: "all", // 'all' | 'incorrect' | 'correct'
+      elapsedSeconds: 0,
+      timerPaused: false,
+      submittedAtSeconds: null
+    };
+
+    let timerIntervalId = null;
+
+    /**
+     * Initializes default date, timer, and renders questions.
+     */
+    function initApp() {
+      const dateInput = document.getElementById("assessment-date");
+      if (dateInput && !dateInput.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const dd = String(today.getDate()).padStart(2, "0");
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      handleThresholdChange();
+      updateProgressUI();
+      renderQuestions();
+      startTimer();
+    }
+
+    /**
+     * Starts the 1-second elapsed assessment timer.
+     */
+    function startTimer() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(() => {
+        if (!state.timerPaused && !state.isSubmitted) {
+          state.elapsedSeconds += 1;
+          updateTimerDisplay();
+        }
+      }, 1000);
+      updateTimerDisplay();
+    }
+
+    /**
+     * Formats seconds into MM:SS or HH:MM:SS.
+     */
+    function formatDuration(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const mm = String(mins).padStart(2, "0");
+      const ss = String(secs).padStart(2, "0");
+      return hrs > 0 ? `${String(hrs).padStart(2, "0")}:${mm}:${ss}` : `${mm}:${ss}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("timer-display");
+      if (el) {
+        el.textContent = formatDuration(state.elapsedSeconds);
+      }
+    }
+
+    function toggleTimerPause() {
+      if (state.isSubmitted) return;
+      state.timerPaused = !state.timerPaused;
+      const btn = document.getElementById("toggle-timer-btn");
+      if (btn) {
+        btn.textContent = state.timerPaused ? "Resume" : "Pause";
+      }
+      showNotice(
+        state.timerPaused ? "Timer paused." : "Timer resumed.",
+        "info"
+      );
+    }
+
+    /**
+     * Updates pass threshold calculation and summary badge.
+     */
+    function getRequiredCorrectCount(thresholdPercent = state.passThreshold) {
+      return Math.ceil((thresholdPercent / 100) * QUESTIONS.length);
+    }
+
+    function handleThresholdChange() {
+      const select = document.getElementById("pass-threshold-select");
+      const newThreshold = parseInt(select ? select.value : "80", 10) || 80;
+      state.passThreshold = newThreshold;
+      const required = getRequiredCorrectCount(newThreshold);
+
+      const summaryEl = document.getElementById("pass-threshold-summary");
+      if (summaryEl) {
+        summaryEl.textContent = `${newThreshold}% (${required} / ${QUESTIONS.length} to Pass)`;
+      }
+
+      updateProgressUI();
+
+      if (state.isSubmitted) {
+        renderResultsSummary();
+      }
+    }
+
+    /**
+     * Switches between 'submit_all' and 'immediate' feedback modes.
+     * Prevents switching modes once answers have already been locked in during an attempt.
+     */
+    function setTestMode(mode) {
+      if (state.isSubmitted) return;
+
+      const hasAnsweredAny = Object.keys(state.answers).length > 0;
+      if (hasAnsweredAny && state.testMode !== mode) {
+        showNotice(
+          "Test mode cannot be changed after answers have already been recorded for this attempt. Use 'Retake Assessment' to start a new attempt.",
+          "warning"
+        );
+        return;
+      }
+
+      state.testMode = mode;
+      const submitAllBtn = document.getElementById("mode-submit-all-btn");
+      const immediateBtn = document.getElementById("mode-immediate-btn");
+      const helper = document.getElementById("mode-helper-text");
+      const lockPill = document.getElementById("mode-lock-pill");
+
+      if (mode === "submit_all") {
+        submitAllBtn.className = "flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-sky-600 text-white border-sky-600 shadow-sm";
+        immediateBtn.className = "flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+        if (helper) {
+          helper.textContent = "Answers are recorded quietly until you submit for full grading, pass/fail, and side-by-side rationale review.";
+        }
+        if (lockPill) {
+          lockPill.classList.add("hidden");
+        }
+      } else {
+        immediateBtn.className = "flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-sky-600 text-white border-sky-600 shadow-sm";
+        submitAllBtn.className = "flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+        if (helper) {
+          helper.textContent = "Immediate answer & rationale shown upon selection; each answered question is permanently locked for this attempt.";
+        }
+        if (lockPill) {
+          lockPill.classList.remove("hidden");
+        }
+      }
+
+      renderQuestions();
+    }
+
+    /**
+     * Updates test mode toggle button visual availability when questions are locked.
+     */
+    function syncModeButtonsLockState() {
+      const hasAnsweredAny = Object.keys(state.answers).length > 0;
+      const submitAllBtn = document.getElementById("mode-submit-all-btn");
+      const immediateBtn = document.getElementById("mode-immediate-btn");
+      if (!submitAllBtn || !immediateBtn) return;
+
+      const lockInactiveMode = hasAnsweredAny && !state.isSubmitted;
+      if (state.testMode === "submit_all") {
+        immediateBtn.disabled = lockInactiveMode;
+        immediateBtn.title = lockInactiveMode ? "Locked for current attempt — retake assessment to change mode" : "";
+        immediateBtn.classList.toggle("opacity-50", lockInactiveMode);
+        immediateBtn.classList.toggle("cursor-not-allowed", lockInactiveMode);
+      } else {
+        submitAllBtn.disabled = lockInactiveMode;
+        submitAllBtn.title = lockInactiveMode ? "Locked for current attempt — retake assessment to change mode" : "";
+        submitAllBtn.classList.toggle("opacity-50", lockInactiveMode);
+        submitAllBtn.classList.toggle("cursor-not-allowed", lockInactiveMode);
+      }
+    }
+
+    /**
+     * Filters displayed questions by module ('all' or 1..4).
+     */
+    function selectModuleFilter(moduleId) {
+      state.selectedModule = moduleId;
+
+      const tabs = document.querySelectorAll(".module-tab");
+      tabs.forEach((tab) => {
+        const tabMod = tab.getAttribute("data-module");
+        const isActive = String(tabMod) === String(moduleId);
+        tab.className = isActive
+          ? "module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition cursor-pointer"
+          : "module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer";
+      });
+
+      renderQuestions();
+    }
+
+    /**
+     * Filters post-submission review cards ('all' | 'incorrect' | 'correct').
+     */
+    function setReviewFilter(filterType) {
+      state.reviewFilter = filterType;
+      const buttons = {
+        all: document.getElementById("review-filter-all"),
+        incorrect: document.getElementById("review-filter-incorrect"),
+        correct: document.getElementById("review-filter-correct")
+      };
+
+      Object.entries(buttons).forEach(([key, btn]) => {
+        if (!btn) return;
+        btn.className = key === filterType
+          ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer"
+          : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      });
+
+      renderQuestions();
+    }
+
+    /**
+     * Records a participant's selection for a question.
+     * In immediate-feedback mode, once answered, the question is permanently locked for this attempt.
+     */
+    function selectAnswer(questionNumber, optionLetter) {
+      if (state.isSubmitted) return;
+
+      const isQuestionLockedInAttempt = state.testMode === "immediate" && Boolean(state.answers[questionNumber]);
+      if (isQuestionLockedInAttempt) {
+        showNotice(
+          `Question ${questionNumber} is locked because your answer (${state.answers[questionNumber]}) has already been submitted and revealed.`,
+          "info"
+        );
+        return;
+      }
+
+      state.answers[questionNumber] = optionLetter;
+      updateProgressUI();
+      syncModeButtonsLockState();
+      renderQuestions();
+    }
+
+    /**
+     * Updates live answered count, progress bar, and unanswered prompts.
+     */
+    function updateProgressUI() {
+      const total = QUESTIONS.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const unansweredCount = total - answeredCount;
+      const pct = Math.round((answeredCount / total) * 100);
+      const required = getRequiredCorrectCount();
+
+      const headerProg = document.getElementById("header-progress-text");
+      if (headerProg) {
+        headerProg.textContent = `${answeredCount} / ${total} Answered`;
+      }
+
+      const progLabel = document.getElementById("progress-label");
+      if (progLabel) {
+        progLabel.textContent = `${answeredCount} of ${total} answered (${pct}%)`;
+      }
+
+      const unansLabel = document.getElementById("unanswered-count-label");
+      if (unansLabel) {
+        unansLabel.textContent = unansweredCount === 0
+          ? "All 30 questions answered!"
+          : `${unansweredCount} unanswered remaining`;
+        unansLabel.className = unansweredCount === 0
+          ? "text-emerald-700 font-bold"
+          : "text-amber-700 font-semibold";
+      }
+
+      const barFill = document.getElementById("progress-bar-fill");
+      if (barFill) {
+        barFill.style.width = `${pct}%`;
+        barFill.className = unansweredCount === 0
+          ? "h-full bg-emerald-600 rounded-full transition-all duration-300"
+          : "h-full bg-sky-600 rounded-full transition-all duration-300";
+      }
+
+      const jumpBtn = document.getElementById("jump-unanswered-btn");
+      if (jumpBtn) {
+        jumpBtn.disabled = unansweredCount === 0;
+        jumpBtn.className = unansweredCount === 0
+          ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
+          : "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition cursor-pointer";
+      }
+
+      const bottomSummary = document.getElementById("bottom-submit-summary");
+      if (bottomSummary) {
+        bottomSummary.textContent = `You have answered ${answeredCount} of ${total} questions. Passing score is ${state.passThreshold}% (${required}/${total}).`;
+      }
+    }
+
+    /**
+     * Scrolls smoothly to the first unanswered question (switching module filter if needed).
+     */
+    function jumpToNextUnanswered() {
+      const nextQ = QUESTIONS.find((q) => !state.answers[q.number]);
+      if (!nextQ) {
+        showNotice("All 30 questions have been answered. You are ready to submit!", "success");
+        return;
+      }
+
+      if (state.selectedModule !== "all" && state.selectedModule !== nextQ.module) {
+        selectModuleFilter("all");
+      }
+
+      setTimeout(() => {
+        const card = document.getElementById(`question-card-${nextQ.number}`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("ring-2", "ring-amber-400");
+          setTimeout(() => card.classList.remove("ring-2", "ring-amber-400"), 1800);
+        }
+      }, 60);
+
+      showNotice(`Jumped to Question ${nextQ.number} (${MODULES[nextQ.module].shortTitle}).`, "info");
+    }
+
+    /**
+     * Displays an inline non-blocking notification banner.
+     */
+    function showNotice(message, type = "info") {
+      const notice = document.getElementById("inline-notice");
+      if (!notice) return;
+
+      const styles = {
+        info: "bg-sky-50 border-sky-200 text-sky-900",
+        success: "bg-emerald-50 border-emerald-200 text-emerald-900",
+        warning: "bg-amber-50 border-amber-300 text-amber-950",
+        error: "bg-rose-50 border-rose-200 text-rose-900"
+      };
+
+      notice.className = `rounded-2xl border p-4 text-sm font-medium flex items-center justify-between gap-4 no-print ${styles[type] || styles.info}`;
+      notice.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" onclick="hideNotice()" class="text-xs font-bold underline opacity-75 hover:opacity-100 cursor-pointer">Dismiss</button>
+      `;
+      notice.classList.remove("hidden");
+    }
+
+    function hideNotice() {
+      const notice = document.getElementById("inline-notice");
+      if (notice) notice.classList.add("hidden");
+    }
+
+    /**
+     * Handles submit click; warns if unanswered questions exist, with a one-click confirm button inside the banner.
+     */
+    function handleSubmitClick() {
+      if (state.isSubmitted) {
+        const resultsEl = document.getElementById("results-section");
+        if (resultsEl) resultsEl.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const answeredCount = Object.keys(state.answers).length;
+      const unansweredCount = QUESTIONS.length - answeredCount;
+
+      if (unansweredCount > 0) {
+        const notice = document.getElementById("inline-notice");
+        if (notice) {
+          notice.className = "rounded-2xl border p-4 text-sm font-medium flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print bg-amber-50 border-amber-300 text-amber-950";
+          notice.innerHTML = `
+            <div>
+              <strong>${unansweredCount} question${unansweredCount === 1 ? "" : "s"} unanswered.</strong> Unanswered questions will be scored as incorrect. Do you want to submit now?
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="jumpToNextUnanswered()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 cursor-pointer">
+                Review Unanswered
+              </button>
+              <button type="button" onclick="finalizeSubmission()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-700 hover:bg-amber-800 text-white cursor-pointer">
+                Submit Anyway
+              </button>
+            </div>
+          `;
+          notice.classList.remove("hidden");
+          notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
+
+      finalizeSubmission();
+    }
+
+    /**
+     * Finalizes submission, computes full score & pass/fail, and shows review & rationale view.
+     */
+    function finalizeSubmission() {
+      hideNotice();
+      state.isSubmitted = true;
+      state.submittedAtSeconds = state.elapsedSeconds;
+
+      const statusBadge = document.getElementById("submission-status-badge");
+      if (statusBadge) {
+        statusBadge.textContent = "Graded & Submitted";
+        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+      }
+
+      const navBar = document.getElementById("navigation-bar");
+      if (navBar) navBar.classList.add("hidden");
+
+      const bottomBar = document.getElementById("bottom-submit-bar");
+      if (bottomBar) bottomBar.classList.add("hidden");
+
+      // Show all modules in review so all 30 items are accessible
+      state.selectedModule = "all";
+      state.reviewFilter = "all";
+      const reviewAllBtn = document.getElementById("review-filter-all");
+      const reviewIncBtn = document.getElementById("review-filter-incorrect");
+      const reviewCorBtn = document.getElementById("review-filter-correct");
+      if (reviewAllBtn && reviewIncBtn && reviewCorBtn) {
+        reviewAllBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer";
+        reviewIncBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        reviewCorBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      }
+
+      renderResultsSummary();
+      renderQuestions();
+
+      const resultsSection = document.getElementById("results-section");
+      if (resultsSection) {
+        resultsSection.classList.remove("hidden");
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    /**
+     * Computes score statistics and renders the Pass/Fail banner and module breakdown.
+     */
+    function renderResultsSummary() {
+      const total = QUESTIONS.length;
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      const moduleStats = {
+        1: { total: 0, correct: 0 },
+        2: { total: 0, correct: 0 },
+        3: { total: 0, correct: 0 },
+        4: { total: 0, correct: 0 }
+      };
+
+      QUESTIONS.forEach((q) => {
+        moduleStats[q.module].total += 1;
+        const userAns = state.answers[q.number];
+        if (userAns) {
+          answeredCount += 1;
+          if (userAns === q.answer) {
+            correctCount += 1;
+            moduleStats[q.module].correct += 1;
+          }
+        }
+      });
+
+      const unansweredCount = total - answeredCount;
+      const scorePercent = ((correctCount / total) * 100).toFixed(1);
+      const requiredCorrect = getRequiredCorrectCount(state.passThreshold);
+      const passed = (correctCount / total) * 100 >= state.passThreshold;
+
+      // Banner styling & text
+      const banner = document.getElementById("pass-fail-banner");
+      const verdictPill = document.getElementById("verdict-pill");
+      const verdictHeadline = document.getElementById("verdict-headline");
+      const verdictSubtext = document.getElementById("verdict-subtext");
+
+      if (passed) {
+        banner.className = "rounded-2xl border p-6 sm:p-8 shadow-sm transition-all bg-gradient-to-br from-emerald-50 via-teal-50/70 to-white border-emerald-300";
+        verdictPill.textContent = "PASS";
+        verdictPill.className = "inline-flex items-center px-4 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-600 text-white shadow-xs";
+        verdictHeadline.textContent = "Assessment Passed — Target Competency Achieved";
+        verdictSubtext.textContent = `You scored ${correctCount} out of ${total} (${scorePercent}%), meeting or exceeding the ${state.passThreshold}% (${requiredCorrect}/${total}) passing threshold.`;
+      } else {
+        banner.className = "rounded-2xl border p-6 sm:p-8 shadow-sm transition-all bg-gradient-to-br from-rose-50 via-amber-50/60 to-white border-rose-300";
+        verdictPill.textContent = "FAIL";
+        verdictPill.className = "inline-flex items-center px-4 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-rose-600 text-white shadow-xs";
+        verdictHeadline.textContent = "Assessment Not Passed — Additional Review Recommended";
+        verdictSubtext.textContent = `You scored ${correctCount} out of ${total} (${scorePercent}%), which is below the ${state.passThreshold}% (${requiredCorrect}/${total}) passing threshold. Review the rationales below and retake when ready.`;
+      }
+
+      document.getElementById("threshold-badge").textContent = `Required: ≥ ${state.passThreshold}% (${requiredCorrect}/${total})`;
+      document.getElementById("completion-time-badge").textContent = `Time: ${formatDuration(state.submittedAtSeconds ?? state.elapsedSeconds)}`;
+      document.getElementById("final-score-fraction").textContent = `${correctCount} / ${total}`;
+      document.getElementById("final-score-percent").textContent = `${scorePercent}%`;
+      document.getElementById("answered-vs-unanswered-summary").textContent = `${answeredCount} Answered • ${unansweredCount} Unanswered`;
+
+      // Participant summary fields
+      const nameVal = (document.getElementById("participant-name")?.value || "").trim();
+      const roleVal = (document.getElementById("participant-role")?.value || "").trim();
+      const dateVal = (document.getElementById("assessment-date")?.value || "").trim();
+
+      document.getElementById("summary-participant-name").textContent = nameVal || "Not Specified";
+      document.getElementById("summary-participant-role").textContent = roleVal || "Not Specified";
+      document.getElementById("summary-assessment-date").textContent = dateVal || "—";
+
+      // Module breakdown cards
+      const breakdownGrid = document.getElementById("module-breakdown-grid");
+      if (breakdownGrid) {
+        breakdownGrid.innerHTML = Object.values(MODULES).map((mod) => {
+          const st = moduleStats[mod.id];
+          const modPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+          const isStrong = modPct >= state.passThreshold;
+
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-700">${escapeHtml(mod.shortTitle)} (${escapeHtml(mod.range)})</span>
+                  <span class="text-xs font-extrabold ${isStrong ? "text-emerald-700" : "text-rose-700"}">${modPct}%</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900 leading-snug mb-3">${escapeHtml(mod.title.replace(/^Module \d+:\s*/, ""))}</div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                  <span>Score: ${st.correct} / ${st.total}</span>
+                  <span>${st.total - st.correct} missed</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${isStrong ? "bg-emerald-600" : "bg-amber-500"}" style="width: ${modPct}%;"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    /**
+     * Resets assessment state for a fresh retake while preserving participant info & threshold.
+     */
+    function retakeAssessment() {
+      state.answers = {};
+      state.selectedModule = "all";
+      state.isSubmitted = false;
+      state.reviewFilter = "all";
+      state.elapsedSeconds = 0;
+      state.timerPaused = false;
+      state.submittedAtSeconds = null;
+
+      const pauseBtn = document.getElementById("toggle-timer-btn");
+      if (pauseBtn) pauseBtn.textContent = "Pause";
+
+      const submitAllBtn = document.getElementById("mode-submit-all-btn");
+      const immediateBtn = document.getElementById("mode-immediate-btn");
+      if (submitAllBtn) {
+        submitAllBtn.disabled = false;
+        submitAllBtn.title = "";
+        submitAllBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+      if (immediateBtn) {
+        immediateBtn.disabled = false;
+        immediateBtn.title = "";
+        immediateBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      }
+
+      const statusBadge = document.getElementById("submission-status-badge");
+      if (statusBadge) {
+        statusBadge.textContent = "In Progress";
+        statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200";
+      }
+
+      document.getElementById("results-section")?.classList.add("hidden");
+      document.getElementById("navigation-bar")?.classList.remove("hidden");
+      document.getElementById("bottom-submit-bar")?.classList.remove("hidden");
+
+      // Reset module tabs to All Modules
+      const tabs = document.querySelectorAll(".module-tab");
+      tabs.forEach((tab) => {
+        const isAll = tab.getAttribute("data-module") === "all";
+        tab.className = isAll
+          ? "module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-xs transition cursor-pointer"
+          : "module-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer";
+      });
+
+      hideNotice();
+      updateTimerDisplay();
+      updateProgressUI();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Renders question cards (either interactive testing view or full post-submission review with rationale).
+     */
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      if (!container) return;
+
+      const filteredQuestions = QUESTIONS.filter((q) => {
+        if (!state.isSubmitted && state.selectedModule !== "all" && q.module !== state.selectedModule) {
+          return false;
+        }
+        if (state.isSubmitted) {
+          const userAns = state.answers[q.number];
+          const isCorrect = userAns === q.answer;
+          if (state.reviewFilter === "correct" && !isCorrect) return false;
+          if (state.reviewFilter === "incorrect" && isCorrect) return false;
+        }
+        return true;
+      });
+
+      if (filteredQuestions.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">No questions match the current filter.</p>
+            <button type="button" onclick="setReviewFilter('all')" class="mt-3 px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white hover:bg-sky-700 cursor-pointer">
+              Show All 30 Questions
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredQuestions.map((q) => {
+        const modInfo = MODULES[q.module];
+        const userAns = state.answers[q.number] || null;
+        const isCorrect = userAns === q.answer;
+        const isLockedByImmediate = !state.isSubmitted && state.testMode === "immediate" && userAns !== null;
+        const isQuestionDisabled = state.isSubmitted || isLockedByImmediate;
+        const showImmediate = isLockedByImmediate;
+
+        // Card border styling
+        let cardClass = "bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 transition print-break-inside-avoid";
+        if (state.isSubmitted) {
+          cardClass = isCorrect
+            ? "bg-white rounded-2xl border-2 border-emerald-200 shadow-sm p-5 sm:p-6 transition print-break-inside-avoid"
+            : "bg-white rounded-2xl border-2 border-rose-200 shadow-sm p-5 sm:p-6 transition print-break-inside-avoid";
+        } else if (showImmediate) {
+          cardClass = isCorrect
+            ? "bg-white rounded-2xl border border-emerald-300 shadow-sm p-5 sm:p-6 transition"
+            : "bg-white rounded-2xl border border-rose-300 shadow-sm p-5 sm:p-6 transition";
+        }
+
+        // Status badge on card
+        let statusBadgeHtml = "";
+        if (state.isSubmitted) {
+          if (isCorrect) {
+            statusBadgeHtml = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">Locked • Correct</span>`;
+          } else if (!userAns) {
+            statusBadgeHtml = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">Unanswered • Incorrect</span>`;
+          } else {
+            statusBadgeHtml = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">Locked • Incorrect</span>`;
+          }
+        } else if (isLockedByImmediate) {
+          const outcomeTag = isCorrect ? "Correct" : "Incorrect";
+          const outcomeStyle = isCorrect
+            ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+            : "bg-rose-100 text-rose-900 border-rose-300";
+          statusBadgeHtml = `
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-800 text-white">
+                <span aria-hidden="true">&#128274;</span>
+                <span>Locked (${userAns})</span>
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold border ${outcomeStyle}">
+                ${outcomeTag}
+              </span>
+            </div>
+          `;
+        } else {
+          statusBadgeHtml = userAns
+            ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">Answered (${userAns})</span>`
+            : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 border border-slate-200">Unanswered</span>`;
+        }
+
+        // Options list (locked & non-interactive once answered in immediate mode or submitted)
+        const optionsHtml = ["A", "B", "C", "D"].map((letter) => {
+          const optText = q.options[letter];
+          const isSelected = userAns === letter;
+          const isRightOption = q.answer === letter;
+
+          let rowClass = "flex items-start gap-3 p-3.5 rounded-xl border text-left transition";
+          if (!isQuestionDisabled) {
+            rowClass += " cursor-pointer";
+            rowClass += isSelected
+              ? " bg-sky-50/90 border-sky-500 ring-1 ring-sky-500 text-slate-900"
+              : " bg-slate-50/50 border-slate-200 hover:bg-sky-50/40 hover:border-sky-300 text-slate-800";
+          } else if (showImmediate) {
+            rowClass += " cursor-not-allowed";
+            if (isRightOption) {
+              rowClass += " bg-emerald-50/90 border-emerald-400 text-slate-900";
+            } else if (isSelected && !isRightOption) {
+              rowClass += " bg-rose-50/90 border-rose-400 text-slate-900";
+            } else {
+              rowClass += " bg-slate-50/60 border-slate-200/80 text-slate-500 opacity-75";
+            }
+          } else {
+            // Submitted state: highlight correct answer and wrong user choice
+            rowClass += " cursor-default";
+            if (isRightOption) {
+              rowClass += " bg-emerald-50/80 border-emerald-300 text-slate-900";
+            } else if (isSelected && !isRightOption) {
+              rowClass += " bg-rose-50/80 border-rose-300 text-slate-900";
+            } else {
+              rowClass += " bg-slate-50/50 border-slate-200/80 text-slate-600";
+            }
+          }
+
+          let letterBadgeClass = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ";
+          if (!isQuestionDisabled) {
+            if (isSelected) {
+              letterBadgeClass += "bg-sky-600 text-white";
+            } else {
+              letterBadgeClass += "bg-white border border-slate-300 text-slate-700";
+            }
+          } else {
+            if (isRightOption) {
+              letterBadgeClass += "bg-emerald-600 text-white";
+            } else if (isSelected && !isRightOption) {
+              letterBadgeClass += "bg-rose-600 text-white";
+            } else {
+              letterBadgeClass += "bg-white border border-slate-300 text-slate-500";
+            }
+          }
+
+          const disabledAttr = isQuestionDisabled ? "disabled aria-disabled=\"true\"" : "";
+          const onClickAttr = isQuestionDisabled ? "" : `onclick="selectAnswer(${q.number}, '${letter}')"`;
+
+          return `
+            <button type="button" ${disabledAttr} ${onClickAttr} class="${rowClass} w-full">
+              <span class="${letterBadgeClass}">${letter}</span>
+              <span class="text-sm leading-relaxed flex-1">${escapeHtml(optText)}</span>
+            </button>
+          `;
+        }).join("");
+
+        // Immediate per-question feedback box (locked for the current attempt once answered)
+        let immediateFeedbackHtml = "";
+        if (showImmediate) {
+          immediateFeedbackHtml = `
+            <div class="mt-4 rounded-xl border p-4 text-sm ${isCorrect ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-rose-50 border-rose-200 text-rose-950"}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-bold">
+                  ${isCorrect ? "Correct!" : `Incorrect — Answer Bank Key: ${q.answer}`}
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 border border-black/10 text-slate-700">
+                  Answer Locked for This Attempt
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed opacity-90">${escapeHtml(q.rationale)}</p>
+            </div>
+          `;
+        }
+
+        // Full side-by-side comparison & clinical rationale panel when submitted
+        let submittedComparisonHtml = "";
+        if (state.isSubmitted) {
+          const yourAnswerDisplay = userAns
+            ? `${userAns}) ${q.options[userAns]}`
+            : "Unanswered";
+          const bankAnswerDisplay = `${q.answer}) ${q.options[q.answer]}`;
+
+          submittedComparisonHtml = `
+            <div class="mt-5 pt-4 border-t border-slate-200 space-y-3">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div class="rounded-xl border p-3.5 ${isCorrect ? "bg-emerald-50/70 border-emerald-200" : "bg-rose-50/70 border-rose-200"}">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider ${isCorrect ? "text-emerald-800" : "text-rose-800"}">
+                      Your Answer
+                    </span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${isCorrect ? "bg-emerald-200/80 text-emerald-900" : "bg-rose-200/80 text-rose-900"}">
+                      ${isCorrect ? "Correct" : (userAns ? "Incorrect" : "Unanswered")}
+                    </span>
+                  </div>
+                  <div class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(yourAnswerDisplay)}</div>
+                </div>
+
+                <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-900">
+                      Answer Bank Correct Option
+                    </span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sky-200/80 text-sky-950">
+                      Key: ${q.answer}
+                    </span>
+                  </div>
+                  <div class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(bankAnswerDisplay)}</div>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200/90 p-3.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+                  Clinical / Commercial Rationale
+                </div>
+                <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(q.rationale)}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article id="question-card-${q.number}" class="${cardClass}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">
+                  Q${q.number}
+                </span>
+                <span class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200/80 px-2.5 py-1 rounded-lg">
+                  ${escapeHtml(modInfo.shortTitle)}
+                </span>
+                <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+                  ${escapeHtml(q.focus)}
+                </span>
+              </div>
+              ${statusBadgeHtml}
+            </div>
+
+            <h3 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug mb-4">
+              ${escapeHtml(q.question)}
+            </h3>
+
+            <div class="grid grid-cols-1 gap-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${immediateFeedbackHtml}
+            ${submittedComparisonHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Escapes HTML special characters for safe rendering.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
